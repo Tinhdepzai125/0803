@@ -1,10 +1,597 @@
 <!DOCTYPE html>
-   <html>
-   <head>
-       <title>Trang của tôi</title>
-   </head>
-   <body>
-       <h1>Xin chào! 👋</h1>
-       <p>Đây là trang HTML đầu tiên của tôi</p>
-   </body>
-   </html> 
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngày Quốc Tế Phụ Nữ 8/3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:       #c0394b;
+    --blush:      #e8a0b0;
+    --cream:      #fdf6f0;
+    --gold:       #c9963b;
+    --deep:       #1a0a10;
+    --petal:      #f5c6d0;
+    --ink:        #2d1520;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── CANVAS LAYER ── */
+  #canvas-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── FLOATING WISHES ── */
+  .wish-float {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.65rem, 1.4vw, 1rem);
+    color: rgba(232, 160, 176, 0.55);
+    white-space: nowrap;
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 18px rgba(192, 57, 75, 0.3);
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(var(--rot)) scale(0.8); opacity: 0; }
+    8%   { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-15vh)  rotate(calc(var(--rot) + 6deg)) scale(1); opacity: 0; }
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 120px;
+  }
+
+  /* ── HEADER BADGE ── */
+  .badge {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeDown 1.2s ease both;
+  }
+  .badge-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .badge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #f5c6d0 0%, #c9963b 50%, #e8a0b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .badge-sub {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--blush);
+    margin-top: 8px;
+    opacity: 0.8;
+  }
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto 0;
+  }
+
+  /* ── LETTER SECTION ── */
+  .letter-wrap {
+    animation: fadeUp 1.4s ease 0.3s both;
+    margin-bottom: 80px;
+  }
+  .letter {
+    background: linear-gradient(160deg, #fdf6f0 0%, #f9ede8 100%);
+    color: var(--ink);
+    border-radius: 2px;
+    padding: 52px 56px 48px;
+    box-shadow:
+      0 2px 0 var(--gold),
+      0 0 60px rgba(192, 57, 75, 0.18),
+      0 40px 80px rgba(0,0,0,0.5);
+    position: relative;
+    border-top: 3px solid var(--rose);
+  }
+  .letter::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(192, 57, 75, 0.12);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .letter-seal {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    background: var(--rose);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 20px rgba(192,57,75,0.5);
+    border: 2px solid var(--gold);
+  }
+  .letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--rose);
+    margin-bottom: 20px;
+  }
+  .letter-body {
+    font-size: 1.05rem;
+    line-height: 1.95;
+    color: #3a1820;
+    font-weight: 300;
+  }
+  .letter-body p { margin-bottom: 16px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+  .letter-body em {
+    font-style: italic;
+    color: var(--rose);
+    font-weight: 400;
+  }
+  .letter-sig {
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--rose);
+    text-align: right;
+  }
+  .letter-sig span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #8a4455;
+    margin-top: 4px;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+  .corner-ornament {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.25;
+    color: var(--rose);
+  }
+  .corner-ornament.tl { top: 16px; left: 20px; }
+  .corner-ornament.tr { top: 16px; right: 20px; transform: scaleX(-1); }
+  .corner-ornament.bl { bottom: 16px; left: 20px; transform: scaleY(-1); }
+  .corner-ornament.br { bottom: 16px; right: 20px; transform: scale(-1); }
+
+  /* ── TIMELINE SECTION ── */
+  .timeline-wrap {
+    animation: fadeUp 1.4s ease 0.6s both;
+  }
+  .section-label {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+  }
+  .section-label h2 em {
+    font-style: italic;
+    color: var(--blush);
+  }
+  .section-label .sub {
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  /* center line */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--rose) 10%, var(--rose) 90%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 52px;
+    position: relative;
+  }
+  .tl-item:nth-child(odd)  { flex-direction: row; }
+  .tl-item:nth-child(even) { flex-direction: row-reverse; }
+
+  .tl-content {
+    width: calc(50% - 36px);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,160,176,0.15);
+    border-radius: 3px;
+    padding: 22px 26px;
+    position: relative;
+    backdrop-filter: blur(6px);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .tl-content:hover {
+    background: rgba(192,57,75,0.08);
+    border-color: rgba(232,160,176,0.35);
+  }
+  /* arrow toward center */
+  .tl-item:nth-child(odd) .tl-content::after {
+    content: '';
+    position: absolute;
+    right: -10px; top: 20px;
+    border: 10px solid transparent;
+    border-left-color: rgba(232,160,176,0.2);
+  }
+  .tl-item:nth-child(even) .tl-content::after {
+    content: '';
+    position: absolute;
+    left: -10px; top: 20px;
+    border: 10px solid transparent;
+    border-right-color: rgba(232,160,176,0.2);
+  }
+
+  .tl-center {
+    width: 72px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 16px;
+  }
+  .tl-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--rose);
+    border: 3px solid var(--deep);
+    box-shadow: 0 0 0 2px var(--rose), 0 0 18px rgba(192,57,75,0.5);
+    flex-shrink: 0;
+  }
+
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--blush);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .tl-desc {
+    font-size: 0.88rem;
+    color: rgba(253,246,240,0.65);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding-top: 80px;
+    animation: fadeUp 1.4s ease 0.9s both;
+  }
+  .footer-icon { font-size: 2rem; margin-bottom: 12px; }
+  .footer p {
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(232,160,176,0.4);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .letter { padding: 40px 28px 36px; }
+    .timeline::before { left: 20px; }
+    .tl-item,
+    .tl-item:nth-child(even) { flex-direction: column; padding-left: 52px; }
+    .tl-center { position: absolute; left: 0; width: 40px; padding-top: 14px; }
+    .tl-content { width: 100%; }
+    .tl-item:nth-child(odd) .tl-content::after,
+    .tl-item:nth-child(even) .tl-content::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<!-- ───── HEADER ───── -->
+<main class="page">
+  <header class="badge">
+    <p class="badge-date">8 tháng 3 · International Women's Day</p>
+    <h1 class="badge-title">Ngày Quốc Tế<br>Phụ Nữ</h1>
+    <p class="badge-sub">Tôn vinh sức mạnh — Kỷ niệm lịch sử</p>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ───── LETTER ───── -->
+  <section class="letter-wrap">
+    <div class="letter">
+      <div class="letter-seal">🌹</div>
+      <span class="corner-ornament tl">❧</span>
+      <span class="corner-ornament tr">❧</span>
+      <span class="corner-ornament bl">❧</span>
+      <span class="corner-ornament br">❧</span>
+
+      <p class="letter-greeting">Gửi những người phụ nữ thân yêu,</p>
+
+      <div class="letter-body">
+        <p>
+          <!-- ✏️ THAY NỘI DUNG THƯ TẠI ĐÂY -->
+          Mỗi ngày 8 tháng 3 là dịp để chúng ta dừng lại, nhìn lại và <em>biết ơn</em> những người phụ nữ
+          đã và đang làm nên thế giới này — từ những người mẹ thầm lặng, những người chị kiên cường,
+          đến những người bạn đồng hành dịu dàng mà mạnh mẽ.
+        </p>
+        <p>
+          Các bạn không chỉ là nguồn cảm hứng — các bạn là nền tảng của yêu thương,
+          là ngọn lửa của hy vọng, và là <em>lý do để thế giới trở nên đẹp hơn mỗi ngày.</em>
+        </p>
+        <p>
+          Chúc mừng Ngày Quốc Tế Phụ Nữ. Hôm nay và mãi mãi, xin hãy sống thật rực rỡ.
+        </p>
+      </div>
+
+      <div class="letter-sig">
+        Trân trọng & yêu mến,
+        <span>✦✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── TIMELINE ───── -->
+  <section class="timeline-wrap">
+    <div class="section-label">
+      <p class="sub">✦ Hành trình lịch sử ✦</p>
+      <h2>Những <em>dấu mốc</em> lịch sử</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="timeline">
+
+      <!-- ITEM 1 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">1909</div>
+          <div class="tl-title">✏Lễ kỷ niệm ngày Quốc tế nữ giới lần đầu tiên!</div>
+          <div class="tl-desc">
+            Lễ kỷ niệm ngày Quốc tế nữ giới lần đầu tiên được tổ chức vào ngày 28 tháng 2 năm 1909 tại New York, Mỹ do Đảng Xã hội Mỹ tổ chức.
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div style="width:calc(50% - 36px)"></div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">1910</div>
+          <div class="tl-title">✏️ Copenhagen, Đan Mạch</div>
+          <div class="tl-desc">
+            Tháng 8 năm 1910, Hội nghị Phụ nữ Thế giới được tổ chức tại Copenhagen, Đan Mạch. Luise Zietz đề nghị việc tạo ra một Ngày Phụ nữ Quốc tế hằng năm và được Clara Zetkin ủng hộ. Tuy vậy ngày cụ thể vẫn chưa xác định. Các đại biểu (100 phụ nữ từ 17 quốc gia) đồng ý với ý tưởng này là một chiến lược nhằm thúc đẩy quyền bình đẳng, bao gồm cả việc phụ nữ được quyền bầu cử.
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div style="width:calc(50% - 36px)"></div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">1917</div>
+          <div class="tl-title">✏️ Petrograd, Đế Quốc Nga</div>
+          <div class="tl-desc">
+            Một cuộc biểu tình nhân ngày Phụ nữ vào ngày 8 tháng 3 năm 1917 tại Petrograd, Đế quốc Nga đã làm dấy lên cuộc Cách mạng Nga 1917. Liên bang Xô viết (Liên Xô) tuyên bố ngày này là ngày nghỉ quốc gia kể từ năm 1917, sau đó ngày lễ này chủ yếu được tổ chức trong các nước thuộc phong trào Xã hội Chủ nghĩa và các nước Cộng sản cho đến khi được Liên Hợp Quốc thông qua vào năm 1977.
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div style="width:calc(50% - 36px)"></div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">1975</div>
+          <div class="tl-title">✏️ Liên Hợp Quốc</div>
+          <div class="tl-desc">
+            Liên Hợp Quốc bắt đầu kỷ niệm Ngày Quốc tế Phụ nữ trong Năm Quốc tế Phụ nữ - năm 1975. Năm 1977, Đại hội đồng Liên Hợp Quốc đã mời các quốc gia thành viên tuyên bố ngày 8 tháng 3 là Ngày của Liên Hợp Quốc về quyền phụ nữ và hòa bình thế giới.
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div style="width:calc(50% - 36px)"></div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">∞</div>
+          <div class="tl-title">✏️ Ngày nay</div>
+          <div class="tl-desc">
+            Hiện nay ngày Quốc tế Phụ nữ là ngày lễ chính thức tại các nước Afghanistan, Angola, Armenia, Azerbaijan, Belarus, Bulgaria, Burkina Faso, Campuchia, Cuba, Gruzia, Guinea-Bissau, Eritrea, Kazakhstan, Kyrgyzstan, Lào, Madagascar, Moldova, Mông Cổ, Nga, Nepal, Tajikistan, Trung Quốc, Turkmenistan, Uganda, Ukraina, Uzbekistan, Việt Nam và Zambia.
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div style="width:calc(50% - 36px)"></div>
+      </div>
+
+      <!-- ✏️ SAO CHÉP KHỐI <div class="tl-item">...</div> ĐỂ THÊM SỰ KIỆN MỚI -->
+
+    </div><!-- /timeline -->
+  </section>
+
+  <footer class="footer">
+    <div class="footer-icon">🌸</div>
+    <p>Happy International Women's Day · 8 / 3</p>
+  </footer>
+</main>
+
+<script>
+/* ── CANVAS PETAL BACKGROUND ── */
+(function () {
+  const canvas = document.getElementById('canvas-bg');
+  const ctx    = canvas.getContext('2d');
+  let W, H, petals = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const COLORS = ['rgba(192,57,75,', 'rgba(232,160,176,', 'rgba(201,150,59,', 'rgba(245,198,208,'];
+
+  function spawnPetal() {
+    const r = 2 + Math.random() * 5;
+    return {
+      x:     Math.random() * W,
+      y:     H + r,
+      r,
+      vx:    (Math.random() - 0.5) * 0.6,
+      vy:    -(0.4 + Math.random() * 0.9),
+      alpha: 0.15 + Math.random() * 0.25,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: 0.01 + Math.random() * 0.02,
+    };
+  }
+
+  for (let i = 0; i < 80; i++) {
+    const p = spawnPetal();
+    p.y = Math.random() * H;
+    petals.push(p);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // subtle radial glow
+    const grd = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
+    grd.addColorStop(0,   'rgba(80,10,25,0.35)');
+    grd.addColorStop(1,   'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, W, H);
+
+    for (const p of petals) {
+      p.wobble += p.wobbleSpeed;
+      p.x += p.vx + Math.sin(p.wobble) * 0.4;
+      p.y += p.vy;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + p.alpha + ')';
+      ctx.fill();
+
+      if (p.y < -p.r * 2) {
+        Object.assign(p, spawnPetal());
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── FLOATING WISHES ── */
+(function () {
+  const wishes = [
+    'Chúc mừng 8/3 💐',
+    'Mạnh mẽ & Rực rỡ ✨',
+    'Happy Women\'s Day 🌸',
+    'Yêu thương & Trân trọng 🌹',
+    'Sức khỏe & Hạnh phúc 🌷',
+    'Vươn cao không ngừng 🦋',
+    'Bạn thật tuyệt vời 💕',
+    'Proud & Powerful 🔥',
+    'Chúc bạn mọi điều tốt đẹp 🎀',
+    'Love & Strength 🌺',
+    'Cảm ơn vì tất cả 💖',
+    '여성의 날을 축하합니다 🌸',
+    'Celebrating you today 🎉',
+    'Tỏa sáng mãi nhé ⭐',
+  ];
+
+  function spawn() {
+    const el = document.createElement('div');
+    el.className = 'wish-float';
+    el.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+
+    const dur  = 12 + Math.random() * 14;
+    const rot  = (Math.random() - 0.5) * 12;
+    el.style.cssText = `
+      left: ${3 + Math.random() * 90}%;
+      --rot: ${rot}deg;
+      animation-duration: ${dur}s;
+      animation-delay: ${-Math.random() * dur}s;
+      font-size: ${0.68 + Math.random() * 0.5}rem;
+    `;
+    document.body.appendChild(el);
+  }
+
+  for (let i = 0; i < 22; i++) spawn();
+})();
+</script>
+</body>
+</html>
